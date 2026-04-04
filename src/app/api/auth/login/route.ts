@@ -23,13 +23,12 @@ export async function POST(request: Request) {
 
     // Принудительно обновляем роль в базе для тестового аккаунта
     if (email === 'bennetsamp@gmail.com' && user.role !== 'admin') {
-      await db.user.update({
+      await prisma.user.update({
         where: { id: user.id },
         data: { role: 'admin' }
       });
       user.role = 'admin';
-    }
-    // Срок действия токена: 30 дней если "Запомнить меня", иначе 24 часа
+    }    // Срок действия токена: 30 дней если "Запомнить меня", иначе 24 часа
     const expirationTime = rememberMe ? '30d' : '24h';
     const maxAge = rememberMe ? 60 * 60 * 24 * 30 : 60 * 60 * 24;
 

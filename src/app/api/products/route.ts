@@ -3,6 +3,8 @@ import { prisma } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   try {
     const products = await prisma.product.findMany({
@@ -14,7 +16,7 @@ export async function GET() {
     console.error(error);
     return NextResponse.json({ error: 'Ошибка сервера' }, { status: 500 });
   }
-}
+}}
 
 export async function POST(request: Request) {
   try {
