@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/db';
-import bcrypt from 'bcryptjs';
-import { SignJWT } from 'jose';
+import { prisma } from '@/lib/prisma';
+import bcrypt from 'bcryptjs';import { SignJWT } from 'jose';
 
 const SECRET_KEY = new TextEncoder().encode('proviora-secret-key-2024');
 

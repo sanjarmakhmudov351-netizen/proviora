@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/db';
-import { writeFile } from "fs/promises";
-import { v4 as uuidv4 } from "uuid";
+import { prisma } from '@/lib/prisma';
+import { writeFile } from "fs/promises";import { v4 as uuidv4 } from "uuid";
 
 export const dynamic = 'force-dynamic';
 

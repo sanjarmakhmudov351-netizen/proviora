@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/db';
+import { prisma } from '@/lib/prisma';
 import { jwtVerify } from 'jose';
-
 const SECRET_KEY = new TextEncoder().encode('proviora-secret-key-2024');
 
 async function checkAdmin(request: Request) {
